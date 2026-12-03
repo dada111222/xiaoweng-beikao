@@ -1,5 +1,0 @@
-<!doctype html>
-line 1 "quoted" & <tag>
-path: C:\Users\test
-中文 测试
-end
