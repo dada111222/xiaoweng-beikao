@@ -18,9 +18,13 @@
 
 ```
 new-chat/
-├── index.html   # 全部页面、样式、题库与逻辑（自包含）
+├── index.html   # 全部页面、样式、题库与逻辑（自包含，139 题）
+├── push.js      # 本地一键推送 index.html 到主页仓库（REST，免 git / 免浏览器登录）
+├── gh-token.txt # 本地存放推送用 PAT（自行创建，勿提交）
 └── README.md
 ```
+
+题库分布：选择问答 34 · 单词填空 20 · 单词默写 60 · 翻译默写 25。
 
 ## 本地使用
 
@@ -29,7 +33,8 @@ new-chat/
 ## 部署到 GitHub Pages（手机链接访问）
 
 1. 主页仓库 `xiaoweng-beikao`，`index.html` 位于仓库根目录。
-2. 仓库 **Settings → Pages**，分支选 `main`、目录选 `/ (root)`，保存后得到 `https://<用户名>.github.io/xiaoweng-beikao/` 链接，手机浏览器打开即可。
+2. 本地一键推送：把 PAT 写入 `gh-token.txt`（仅 `Contents` 读写权限），运行 `node push.js`；脚本会自动取 sha、提交并校验远程文件大小与本地一致。
+3. 仓库 **Settings → Pages**，分支选 `main`、目录选 `/ (root)`，保存后得到 `https://<用户名>.github.io/xiaoweng-beikao/` 链接，手机浏览器打开即可。
 
 ## 错题仓库配置（页面内完成）
 
