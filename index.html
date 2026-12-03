@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小翁备考 · 四级每日打卡</title>
+<style>
+  :root{
+    --bg:#eef2f8; --card:#ffffff; --ink:#1b2733; --ink-2:#63707d; --line:#e4eaf2;
+    --navy:#1f3a5f; --navy-2:#35598a; --gold:#d4af5a; --gold-soft:#f6ecd4;
+    --green:#1f9d77; --green-soft:#e3f4ee; --red:#d0453a; --red-soft:#fdecea;
+    --radius:18px; --shadow:0 6px 22px rgba(31,58,95,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.6;min-height:100vh;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 110px;}
+  button{font-family:inherit;}
+
+  /* 顶部 */
+  header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;box-shadow:0 2px 12px rgba(31,58,95,.25);}
+  header.top .bar{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;}
+  header.top .title{font-weight:700;font-size:17px;letter-spacing:.5px;}
+  header.top .title small{display:block;font-weight:400;font-size:11px;opacity:.8;}
+  header.top nav{display:flex;gap:4px;}
+  header.top nav a{color:#fff;text-decoration:none;font-size:13px;padding:7px 11px;border-radius:11px;opacity:.82;}
+  header.top nav a.active,header.top nav a:active{background:rgba(255,255,255,.2);opacity:1;}
+
+  /* 卡片 */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:16px 0;}
+  .card h2{font-size:16px;margin:0 0 12px;color:var(--navy);display:flex;align-items:center;gap:8px;}
+  .muted{color:var(--ink-2);font-size:13px;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat{flex:1;min-width:84px;text-align:center;background:var(--bg);border-radius:14px;padding:13px 8px;}
+  .stat b{display:block;font-size:22px;color:var(--navy);}
+  .stat span{font-size:12px;color:var(--ink-2);}
+  .stat .ico{font-size:18px;}
+
+  .btn{display:block;width:100%;border:none;border-radius:15px;padding:15px;font-size:16px;font-weight:600;background:var(--navy);color:#fff;cursor:pointer;margin-top:12px;transition:transform .12s,opacity .12s;}
+  .btn:active{transform:scale(.97);}
+  .btn.gold{background:linear-gradient(135deg,var(--gold),#e3c47e);color:#3a2c07;}
+  .btn.ghost{background:var(--bg);color:var(--navy);border:1px solid var(--line);}
+  .btn:disabled{opacity:.5;}
+
+  .tag{display:inline-block;font-size:11px;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:#7a5e1c;margin-right:6px;}
+  .tag.type-choice{background:#e8eef8;color:#2c4a7c;}
+  .tag.type-cloze{background:#e9f4f0;color:#1e7a5e;}
+  .tag.type-dictation{background:#f3eefb;color:#6a3fa0;}
+  .tag.type-translate{background:#fdeee6;color:#a8512a;}
+
+  /* 首页 Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:24px 20px;margin:16px 0;box-shadow:var(--shadow);}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(212,175,90,.18);}
+  .hero::before{content:"";position:absolute;right:30px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);}
+  .hero h1{margin:0 0 6px;font-size:22px;position:relative;z-index:1;}
+  .hero p{margin:0;opacity:.9;font-size:13px;position:relative;z-index:1;}
+  .hero .checkin{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;}
+  .hero .checkin .stat{background:rgba(255,255,255,.14);}
+  .hero .checkin .stat b{color:#fff;}
+  .hero .checkin .stat span{color:rgba(255,255,255,.85);}
+  .flame{font-size:20px;}
+
+  .guide li{margin:9px 0;font-size:14px;}
+  .guide ul{padding-left:18px;margin:6px 0;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .chip{font-size:12px;background:var(--bg);border-radius:10px;padding:6px 10px;color:var(--ink-2);}
+
+  /* 答题区 */
+  .progress-track{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px 0;}
+  .progress-track i{display:block;height:100%;background:linear-gradient(90deg,var(--navy-2),var(--gold));border-radius:999px;transition:width .3s;}
+  .meta-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .stem{font-size:19px;font-weight:600;margin:10px 0;white-space:pre-wrap;}
+  .sub{color:var(--ink-2);font-size:13px;margin-bottom:14px;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .option{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:14px 16px;font-size:16px;text-align:left;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;transition:border-color .12s,background .12s;}
+  .option .letter{width:26px;height:26px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy);flex:none;}
+  .option.sel{border-color:var(--navy-2);background:#eef3fb;}
+  .option.sel .letter{background:var(--navy-2);color:#fff;}
+  .option.ok{border-color:var(--green);background:var(--green-soft);}
+  .option.bad{border-color:var(--red);background:var(--red-soft);}
+  textarea,input.text{width:100%;border:1.5px solid var(--line);border-radius:15px;padding:14px;font-size:16px;font-family:inherit;background:#fff;resize:vertical;min-height:96px;}
+  input.text{min-height:50px;}
+  textarea:focus,input.text:focus,.option:focus{outline:none;border-color:var(--navy-2);}
+  .feedback{border-radius:15px;padding:14px;margin-top:14px;font-size:14px;display:none;animation:pop .18s ease;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--green-soft);color:var(--green);}
+  .feedback.bad{background:var(--red-soft);color:var(--red);}
+  .feedback b{display:block;margin-bottom:4px;}
+  .feedback .ref{color:var(--ink);margin-top:6px;}
+  .speak{border:none;background:var(--bg);border-radius:10px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--navy-2);}
+  @keyframes pop{from{transform:translateY(6px);opacity:0;}to{transform:none;opacity:1;}}
+
+  /* 结果页圆环 */
+  .ring-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0;}
+  .ring{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);}
+  .ring .inner{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring .inner b{font-size:26px;color:var(--navy);}
+  .ring .inner span{font-size:12px;color:var(--ink-2);}
+
+  /* 错题本 */
+  .wrong-item{border-bottom:1px solid var(--line);padding:13px 0;}
+  .wrong-item:last-child{border-bottom:none;}
+  .wrong-item .meta{font-size:12px;color:var(--ink-2);margin-bottom:3px;}
+  .level-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:5px;}
+  .empty{text-align:center;color:var(--ink-2);padding:34px 0;font-size:14px;}
+  .sync-status{font-size:13px;margin-top:8px;}
+  .sync-status.ok{color:var(--green);}
+  .sync-status.bad{color:var(--red);}
+  .note-box{font-size:12px;color:var(--ink-2);background:var(--bg);border-radius:12px;padding:12px;margin-top:10px;}
+
+  label.field{display:block;font-size:13px;color:var(--ink-2);margin:12px 0 4px;}
+  footer.foot{text-align:center;color:var(--ink-2);font-size:12px;padding:20px 0;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <div class="title">小翁备考 · 四级打卡<small>艾宾浩斯间隔重复 · 手机端适配</small></div>
+    <nav>
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/wrong" data-nav="wrong">错题本</a>
+      <a href="#/settings" data-nav="settings">设置</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ================= 题库 =================
+ * choice 选择问答 / cloze 单词填空 / dictation 单词默写 / translate 翻译默写
+ */
+const BANK = [
+  /* ---- 选择问答 ---- */
+  {id:'c01', type:'choice', topic:'短语', stem:'短语 “attach importance to” 的意思是？', options:['重视；关注','依附于某物','参加；加入','与……取得联系'], answer:0, note:'attach importance to = pay attention to，重视。'},
+  {id:'c02', type:'choice', topic:'同义替换', stem:'下列哪个词与 “important” 意义最接近、更适合写作升级？', options:['crucial（至关重要的）','tiny','boring','weak'], answer:0, note:'important → crucial / vital / significant / essential。'},
+  {id:'c03', type:'choice', topic:'短语', stem:'短语 “contribute to” 在句中通常表示？', options:['促成；导致；有助于','捐助后离开','反驳','放弃'], answer:0, note:'contribute to + 名词，促成 / 导致 / 有助于。'},
+  {id:'c04', type:'choice', topic:'短语', stem:'“cope with” 与下列哪项含义相同？', options:['deal with（处理；应对）','look after','give up','put off'], answer:0, note:'cope with = deal with = handle，处理应对。'},
+  {id:'c05', type:'choice', topic:'短语', stem:'“be aware of” 的含义是？', options:['意识到；知道','害怕','寻找','怀疑'], answer:0, note:'be aware of / that 意识到；反义 be unaware of。'},
+  {id:'c06', type:'choice', topic:'短语', stem:'“focus on” 的含义是？', options:['集中于；聚焦于','放弃','环顾','推迟'], answer:0, note:'focus on = concentrate on。'},
+  {id:'c07', type:'choice', topic:'短语', stem:'“fail to do sth” 表示？', options:['没能做成某事','成功做成某事','忘记做某事','拒绝做某事'], answer:0, note:'fail to do = be unable to do。'},
+  {id:'c08', type:'choice', topic:'语法', stem:'Neither he nor I ______ responsible for the mistake.', options:['am','is','are','be'], answer:0, note:'neither…nor… 就近原则，谓语靠近 I，用 am。'},
+  {id:'c09', type:'choice', topic:'语法', stem:'The report ______ published yesterday afternoon.', options:['was','is','has been','will be'], answer:0, note:'yesterday + 被动，一般过去时 was published。'},
+  {id:'c10', type:'choice', topic:'语法', stem:'She is really interested ______ watercolor painting.', options:['in','on','at','with'], answer:0, note:'固定搭配 be interested in。'},
+  {id:'c11', type:'choice', topic:'短语', stem:'“carry out” 的含义是？', options:['实施；执行；完成','带走','搬出去','继续争吵'], answer:0, note:'carry out a plan / task / research。'},
+  {id:'c12', type:'choice', topic:'短语', stem:'“in the long run” 的含义是？', options:['从长远来看；最终','在长跑中','突然','短途内'], answer:0, note:'in the long run = in the long term。'},
+  {id:'c13', type:'choice', topic:'同义替换', stem:'“improve” 可替换为下列哪个词？', options:['enhance','reduce','destroy','ignore'], answer:0, note:'improve → enhance / promote / boost。'},
+  {id:'c14', type:'choice', topic:'同义替换', stem:'“solve” 可替换为下列哪个词？', options:['tackle（处理；解决）','avoid','create','delay'], answer:0, note:'solve → resolve / address / tackle a problem。'},
+  {id:'c15', type:'choice', topic:'写作衔接', stem:'下列哪个衔接词表示转折？', options:['However','Therefore','For instance','In conclusion'], answer:0, note:'However 转折；Therefore 因果；For instance 举例；In conclusion 总结。'},
+  {id:'c16', type:'choice', topic:'写作衔接', stem:'文章结尾用来总结观点的衔接词是？', options:['In conclusion','Furthermore','Nevertheless','As a result'], answer:0, note:'In conclusion / To sum up 表总结。'},
+  {id:'c17', type:'choice', topic:'短语', stem:'“be accustomed to” 的含义是？', options:['习惯于','反对','期待','致力于'], answer:0, note:'be accustomed to (doing) sth 习惯于。'},
+  {id:'c18', type:'choice', topic:'写作衔接', stem:'“in addition” 在写作中表示？', options:['此外；另外','然而','因此','反之'], answer:0, note:'in addition = besides / moreover，表递进补充。'},
+  {id:'c19', type:'choice', topic:'短语', stem:'“regardless of” 的含义是？', options:['不管；不顾','关于','因为','除了'], answer:0, note:'regardless of + 名词，不管、不顾。'},
+  {id:'c20', type:'choice', topic:'短语', stem:'“with regard to” 的含义是？', options:['关于；至于','与……一致','代替','按照'], answer:0, note:'with regard to = regarding / concerning，关于。'},
+  {id:'c21', type:'choice', topic:'语法', stem:'The number of students in this college ______ increasing.', options:['is','are','were','be'], answer:0, note:'the number of + 复数名词，谓语用单数。'},
+  {id:'c22', type:'choice', topic:'语法', stem:'The teacher suggested that he ______ leave early.', options:['should','will','can','is'], answer:0, note:'suggest 后的宾语从句用 (should) + 动词原形。'},
+  {id:'c23', type:'choice', topic:'语法', stem:'By the time we arrived at the station, the train ______.', options:['had left','has left','left','leaves'], answer:0, note:'by the time + 过去时，主句用过去完成时 had left。'},
+  {id:'c24', type:'choice', topic:'语法', stem:'Hardly ______ home when it began to rain.', options:['had I arrived','I had arrived','I arrived','did I arrive'], answer:0, note:'Hardly 置于句首引起部分倒装，过去完成时 had I arrived。'},
+  {id:'c25', type:'choice', topic:'同义替换', stem:'“improve / raise” 可替换为？', options:['boost','lower','weaken','postpone'], answer:0, note:'boost 促进、提升，与 improve 近义。'},
+  {id:'c26', type:'choice', topic:'同义替换', stem:'“many” 写作升级可替换为？', options:['numerous','few','little','single'], answer:0, note:'many → numerous / countless。'},
+  {id:'c27', type:'choice', topic:'短语', stem:'“take advantage of” 的含义是？', options:['利用（机会等）','照顾','追上','考虑'], answer:0, note:'take advantage of = make use of，利用。'},
+  {id:'c28', type:'choice', topic:'短语', stem:'“be responsible for” 的含义是？', options:['对……负责','为……准备','与……有关','代替'], answer:0, note:'be responsible for 对……负责。'},
+  {id:'c29', type:'choice', topic:'短语', stem:'“in terms of” 的含义是？', options:['就……而言；在……方面','根据','尽管','关于'], answer:0, note:'in terms of + 名词，就……而言。'},
+  {id:'c30', type:'choice', topic:'写作衔接', stem:'下列哪个词表示递进补充？', options:['Furthermore','However','Conversely','Otherwise'], answer:0, note:'Furthermore / Moreover 递进；However 转折；Otherwise 否则。'},
+  {id:'c31', type:'choice', topic:'短语', stem:'“come up with” 的含义是？', options:['想出（主意、方案）','追上','发生','出版'], answer:0, note:'come up with an idea 想出主意。'},
+  {id:'c32', type:'choice', topic:'语法', stem:'Neither of the two answers ______ correct.', options:['is','are','were','have been'], answer:0, note:'neither of + 复数，谓语常用单数。'},
+  {id:'c33', type:'choice', topic:'同义替换', stem:'“important” 还可替换为？', options:['vital','minor','trivial','weak'], answer:0, note:'important → vital / crucial / essential / significant。'},
+  {id:'c34', type:'choice', topic:'短语', stem:'“make up for” 的含义是？', options:['弥补；补偿','组成','编造','走向'], answer:0, note:'make up for lost time 弥补失去的时间。'},
+
+  /* ---- 单词填空 ---- */
+  {id:'z01', type:'cloze', topic:'动词搭配', stem:'It is wise to ______ on your own strengths rather than weaknesses.', options:['focus','avoid','insist','rely'], answer:0, note:'focus on 聚焦于；rely on 依赖。'},
+  {id:'z02', type:'cloze', topic:'校园', stem:'Students are encouraged to ______ in after-school activities.', options:['participate','enter','involve','attend'], answer:0, note:'participate in 参加活动；attend 直接接名词。'},
+  {id:'z03', type:'cloze', topic:'压力应对', stem:'We must learn to ______ with the pressure from exams.', options:['cope','deal','handle','solve'], answer:0, note:'cope with 应对压力。'},
+  {id:'z04', type:'cloze', topic:'环保', stem:'People should be ______ of the importance of environmental protection.', options:['aware','known','awake','familiar'], answer:0, note:'be aware of 意识到；be familiar with 熟悉。'},
+  {id:'z05', type:'cloze', topic:'阅读', stem:'Reading widely can ______ our horizons and enrich our minds.', options:['broaden','widen','lengthen','strengthen'], answer:0, note:'broaden one’s horizons 拓宽视野。'},
+  {id:'z06', type:'cloze', topic:'科技', stem:'Digital technology has ______ the way we communicate in recent years.', options:['transformed','transported','translated','transferred'], answer:0, note:'transform 改变；transport 运输；translate 翻译；transfer 转移。'},
+  {id:'z07', type:'cloze', topic:'规划', stem:'She ______ to pursue a master’s degree after graduation.', options:['intends','expects','plans','wishes'], answer:0, note:'intend to do 打算做。'},
+  {id:'z08', type:'cloze', topic:'就业', stem:'The local company will ______ more graduates next quarter.', options:['employ','apply','recruit','waste'], answer:0, note:'employ 雇用。'},
+  {id:'z09', type:'cloze', topic:'因果', stem:'Small daily efforts ______ to steady progress in the long term.', options:['lead','contribute','result','cause'], answer:0, note:'lead to 导致、通向。'},
+  {id:'z10', type:'cloze', topic:'校园设施', stem:'The new library is ______ to all students free of charge.', options:['accessible','available','approachable','reasonable'], answer:0, note:'be accessible to 可进入、可使用。'},
+  {id:'z11', type:'cloze', topic:'阅读', stem:'Many students ______ a lot from reading English articles every day.', options:['benefit','suffer','hear','escape'], answer:0, note:'benefit from 从……中受益。'},
+  {id:'z12', type:'cloze', topic:'习惯', stem:'It is necessary to ______ a regular sleeping habit.', options:['develop','display','deliver','destroy'], answer:0, note:'develop a habit 养成习惯。'},
+  {id:'z13', type:'cloze', topic:'观点', stem:'The survey ______ that online learning is becoming increasingly popular.', options:['indicates','imagines','ignores','invites'], answer:0, note:'indicate 表明、显示。'},
+  {id:'z14', type:'cloze', topic:'机会', stem:'We should ______ every opportunity to practice spoken English.', options:['seize','leave','lose','waste'], answer:0, note:'seize the opportunity 抓住机会。'},
+  {id:'z15', type:'cloze', topic:'回忆', stem:'This old song ______ me of my childhood in the countryside.', options:['reminds','regards','requests','relaxes'], answer:0, note:'remind sb of sth 使某人想起。'},
+  {id:'z16', type:'cloze', topic:'趋势', stem:'Housing prices in small cities tend to ______ steadily.', options:['rise','ruin','reduce','remove'], answer:0, note:'rise 上升；reduce 减少。'},
+  {id:'z17', type:'cloze', topic:'演讲', stem:'The speaker ______ his speech with a famous Chinese saying.', options:['concluded','connected','confused','complained'], answer:0, note:'conclude with 以……结束。'},
+  {id:'z18', type:'cloze', topic:'权利', stem:'Every student is ______ to equal education resources.', options:['entitled','applied','opposed','exposed'], answer:0, note:'be entitled to 有权获得。'},
+  {id:'z19', type:'cloze', topic:'健康', stem:'This medicine will ______ you of the pain in your back.', options:['relieve','release','remove','renew'], answer:0, note:'relieve sb of sth 解除、减轻。'},
+  {id:'z20', type:'cloze', topic:'时间', stem:'It ______ me two hours to finish the reading assignment yesterday.', options:['took','spent','cost','paid'], answer:0, note:'It takes sb some time to do sth。'},
+
+  /* ---- 单词默写 ---- */
+  {id:'w01', type:'dictation', pos:'n.', prompt:'环境；周围状况', answer:'environment', alt:[''], example:'We should protect the environment.', note:'en-vi-ron-ment。'},
+  {id:'w02', type:'dictation', pos:'v.', prompt:'改善；提高', answer:'improve', alt:[''], example:'Reading improves your vocabulary.', note:'improve in 在某方面进步。'},
+  {id:'w03', type:'dictation', pos:'adj.', prompt:'高效的；有能力的', answer:'efficient', alt:[''], example:'an efficient way to study', note:'区分 effective 有效果的。'},
+  {id:'w04', type:'dictation', pos:'v.', prompt:'参加；参与', answer:'participate', alt:[''], example:'participate in a discussion', note:'participate in = take part in。'},
+  {id:'w05', type:'dictation', pos:'adj.', prompt:'学术的；学院的', answer:'academic', alt:[''], example:'academic performance 学业表现', note:'academy 名词 学院。'},
+  {id:'w06', type:'dictation', pos:'v.', prompt:'追求；致力于', answer:'pursue', alt:[''], example:'pursue a dream 追求梦想', note:'-ue 结尾。'},
+  {id:'w07', type:'dictation', pos:'n.', prompt:'奖学金；学问', answer:'scholarship', alt:[''], example:'win a scholarship 获奖学金', note:'scholar 学者 + -ship。'},
+  {id:'w08', type:'dictation', pos:'n.', prompt:'校园', answer:'campus', alt:[''], example:'on campus 在校园里', note:'campus activities 校园活动。'},
+  {id:'w09', type:'dictation', pos:'n.', prompt:'作业；任务；分配', answer:'assignment', alt:[''], example:'submit an assignment 交作业', note:'assign 分配 + -ment。'},
+  {id:'w10', type:'dictation', pos:'n.', prompt:'学期', answer:'semester', alt:['term'], example:'the fall semester 秋季学期', note:'semester 与 term 均可。'},
+  {id:'w11', type:'dictation', pos:'adj.', prompt:'必不可少的；重要的', answer:'essential', alt:[''], example:'Sleep is essential to health.', note:'be essential to/for。'},
+  {id:'w12', type:'dictation', pos:'adj.', prompt:'至关重要的；决定性的', answer:'crucial', alt:[''], example:'a crucial decision 关键决定', note:'crucial to/for。'},
+  {id:'w13', type:'dictation', pos:'v.', prompt:'提高；增强', answer:'enhance', alt:[''], example:'enhance communication skills', note:'enhance = improve / boost。'},
+  {id:'w14', type:'dictation', pos:'v.', prompt:'促进；提升；晋升', answer:'promote', alt:[''], example:'promote cultural exchange', note:'promote 也表晋升、推销。'},
+  {id:'w15', type:'dictation', pos:'v.', prompt:'促成；贡献；捐献', answer:'contribute', alt:[''], example:'contribute to the discussion', note:'contribute to + 名词/动名词。'},
+  {id:'w16', type:'dictation', pos:'n./v.', prompt:'挑战；向……挑战', answer:'challenge', alt:[''], example:'face the challenge 面对挑战', note:'challenging adj. 有挑战性的。'},
+  {id:'w17', type:'dictation', pos:'n.', prompt:'机会；时机', answer:'opportunity', alt:[''], example:'a job opportunity 工作机会', note:'opportunity to do。'},
+  {id:'w18', type:'dictation', pos:'n.', prompt:'责任；职责', answer:'responsibility', alt:[''], example:'take responsibility for', note:'responsible adj. 负责的。'},
+  {id:'w19', type:'dictation', pos:'v.', prompt:'发展；培养；开发', answer:'develop', alt:[''], example:'develop a good habit', note:'development n. 发展。'},
+  {id:'w20', type:'dictation', pos:'adj.', prompt:'传统的', answer:'traditional', alt:[''], example:'traditional culture', note:'tradition n. 传统。'},
+  {id:'w21', type:'dictation', pos:'n.', prompt:'文化', answer:'culture', alt:[''], example:'Chinese culture', note:'cultural adj. 文化的。'},
+  {id:'w22', type:'dictation', pos:'n.', prompt:'污染', answer:'pollution', alt:[''], example:'air pollution 空气污染', note:'pollute v. 污染。'},
+  {id:'w23', type:'dictation', pos:'n.', prompt:'资源；原料', answer:'resource', alt:[''], example:'natural resources', note:'常用复数 resources。'},
+  {id:'w24', type:'dictation', pos:'adj.', prompt:'方便的；便利的', answer:'convenient', alt:[''], example:'a convenient location', note:'convenience n. 便利。'},
+  {id:'w25', type:'dictation', pos:'v.', prompt:'交流；沟通；传达', answer:'communicate', alt:[''], example:'communicate with others', note:'communication n. 交流。'},
+  {id:'w26', type:'dictation', pos:'n.', prompt:'知识；学问', answer:'knowledge', alt:[''], example:'gain knowledge', note:'不可数名词。'},
+  {id:'w27', type:'dictation', pos:'n.', prompt:'经验；经历', answer:'experience', alt:[''], example:'work experience', note:'经验不可数；经历可数。'},
+  {id:'w28', type:'dictation', pos:'n.', prompt:'信心；自信', answer:'confidence', alt:[''], example:'have confidence in', note:'confident adj. 自信的。'},
+  {id:'w29', type:'dictation', pos:'n./v.', prompt:'日程；安排；排定', answer:'schedule', alt:[''], example:'a tight schedule', note:'on schedule 按时。'},
+  {id:'w30', type:'dictation', pos:'adj.', prompt:'规律的；定期的', answer:'regular', alt:[''], example:'regular exercise', note:'regularly adv. 定期地。'},
+  {id:'w31', type:'dictation', pos:'adj.', prompt:'各种各样的', answer:'various', alt:[''], example:'various kinds of', note:'variety n. 多样。'},
+  {id:'w32', type:'dictation', pos:'n./v.', prompt:'益处；有益于', answer:'benefit', alt:[''], example:'benefit from', note:'beneficial adj. 有益的。'},
+  {id:'w33', type:'dictation', pos:'v.', prompt:'达到；实现', answer:'achieve', alt:[''], example:'achieve a goal 实现目标', note:'achievement n. 成就。'},
+  {id:'w34', type:'dictation', pos:'adj.', prompt:'足够的；适当的', answer:'adequate', alt:[''], example:'adequate sleep 充足睡眠', note:'= enough / sufficient。'},
+  {id:'w35', type:'dictation', pos:'v.', prompt:'调整；适应', answer:'adjust', alt:[''], example:'adjust to the new life', note:'adjust to 适应。'},
+  {id:'w36', type:'dictation', pos:'n.', prompt:'雄心；抱负', answer:'ambition', alt:[''], example:'career ambition 职业抱负', note:'ambitious adj. 有抱负的。'},
+  {id:'w37', type:'dictation', pos:'adj.', prompt:'每年的；年度的', answer:'annual', alt:[''], example:'annual report 年度报告', note:'annually adv. 每年。'},
+  {id:'w38', type:'dictation', pos:'adj.', prompt:'明显的；表面的', answer:'apparent', alt:[''], example:'an apparent advantage', note:'= obvious / clear。'},
+  {id:'w39', type:'dictation', pos:'v.', prompt:'欣赏；感激', answer:'appreciate', alt:[''], example:'I appreciate your help.', note:'appreciation n. 欣赏。'},
+  {id:'w40', type:'dictation', pos:'n./v.', prompt:'方法；接近', answer:'approach', alt:[''], example:'a new approach to study', note:'approach to (doing) sth。'},
+  {id:'w41', type:'dictation', pos:'adj.', prompt:'适当的；合适的', answer:'appropriate', alt:[''], example:'an appropriate answer', note:'= proper / suitable。'},
+  {id:'w42', type:'dictation', pos:'v.', prompt:'安排；整理', answer:'arrange', alt:[''], example:'arrange a meeting', note:'arrangement n. 安排。'},
+  {id:'w43', type:'dictation', pos:'n.', prompt:'方面', answer:'aspect', alt:[''], example:'every aspect of life', note:'= side / dimension。'},
+  {id:'w44', type:'dictation', pos:'v.', prompt:'假定；认为', answer:'assume', alt:[''], example:'assume responsibility', note:'assumption n. 假设。'},
+  {id:'w45', type:'dictation', pos:'n.', prompt:'态度；看法', answer:'attitude', alt:[''], example:'attitude towards life', note:'attitude to/towards。'},
+  {id:'w46', type:'dictation', pos:'n.', prompt:'观众；听众', answer:'audience', alt:[''], example:'a large audience', note:'集合名词。'},
+  {id:'w47', type:'dictation', pos:'adj.', prompt:'可获得的；有空的', answer:'available', alt:[''], example:'available resources', note:'反义 unavailable。'},
+  {id:'w48', type:'dictation', pos:'n./v.', prompt:'平衡', answer:'balance', alt:[''], example:'balance work and study', note:'balanced adj. 平衡的。'},
+  {id:'w49', type:'dictation', pos:'n.', prompt:'障碍；屏障', answer:'barrier', alt:[''], example:'language barrier 语言障碍', note:'= obstacle。'},
+  {id:'w50', type:'dictation', pos:'n.', prompt:'行为；举止', answer:'behavior', alt:['behaviour'], example:'good behavior 良好行为', note:'英式 behaviour。'},
+  {id:'w51', type:'dictation', pos:'n.', prompt:'负担', answer:'burden', alt:[''], example:'a heavy burden 沉重负担', note:'= load。'},
+  {id:'w52', type:'dictation', pos:'n.', prompt:'运动；活动；战役', answer:'campaign', alt:[''], example:'an advertising campaign', note:'也指竞选活动。'},
+  {id:'w53', type:'dictation', pos:'adj.', prompt:'有能力的', answer:'capable', alt:[''], example:'capable of doing', note:'be capable of 能够。'},
+  {id:'w54', type:'dictation', pos:'n.', prompt:'职业；生涯', answer:'career', alt:[''], example:'career plan 职业规划', note:'= profession。'},
+  {id:'w55', type:'dictation', pos:'adj.', prompt:'谨慎的', answer:'cautious', alt:[''], example:'be cautious about', note:'反义 careless。'},
+  {id:'w56', type:'dictation', pos:'n.', prompt:'环境；境况（常用复数）', answer:'circumstance', alt:[''], example:'under no circumstances', note:'常用复数 circumstances。'},
+  {id:'w57', type:'dictation', pos:'v.', prompt:'竞争', answer:'compete', alt:[''], example:'compete with others', note:'competition n. 竞争。'},
+  {id:'w58', type:'dictation', pos:'v.', prompt:'集中；专心', answer:'concentrate', alt:[''], example:'concentrate on study', note:'concentration n. 专注。'},
+  {id:'w59', type:'dictation', pos:'n.', prompt:'结论；推论', answer:'conclusion', alt:[''], example:'draw a conclusion 得出结论', note:'conclude v. 总结。'},
+  {id:'w60', type:'dictation', pos:'v.', prompt:'说服；使信服', answer:'convince', alt:[''], example:'convince sb of sth', note:'convinced adj. 确信的。'},
+
+  /* ---- 翻译默写 ---- */
+  {id:'t01', type:'translate', topic:'校园', zh:'校园活动有助于培养团队合作精神。', en:'Campus activities help develop teamwork spirit.', keywords:['campus','activities','develop','teamwork'], note:'help (to) do；teamwork spirit。'},
+  {id:'t02', type:'translate', topic:'阅读', zh:'从长远来看，阅读对我们有益。', en:'In the long run, reading benefits us.', keywords:['long','run','reading','benefit'], note:'in the long run 从长远来看。'},
+  {id:'t03', type:'translate', topic:'环保', zh:'环境保护已经成为一个全球关注的问题。', en:'Environmental protection has become a global concern.', keywords:['environmental','protection','become','global','concern'], note:'现在完成时 has become。'},
+  {id:'t04', type:'translate', topic:'科技', zh:'随着科技的发展，生活变得更加便捷。', en:'With the development of technology, life has become more convenient.', keywords:['development','technology','life','convenient'], note:'With the development of…。'},
+  {id:'t05', type:'translate', topic:'校园', zh:'大学生应该积极参加课外活动。', en:'College students should take an active part in extracurricular activities.', keywords:['college','students','active','participate','extracurricular','activities'], note:'participate in / take part in。'},
+  {id:'t06', type:'translate', topic:'文化', zh:'传统文化值得我们代代传承。', en:'Traditional culture is worth passing down from generation to generation.', keywords:['traditional','culture','worth','pass'], note:'be worth doing；pass down 传承。'},
+  {id:'t07', type:'translate', topic:'科技', zh:'一方面，网络带来便利；另一方面，它也存在弊端。', en:'On the one hand, the Internet brings convenience; on the other hand, it has drawbacks.', keywords:['on the one hand','internet','convenience','on the other hand','drawback'], note:'on the one hand… on the other hand…。'},
+  {id:'t08', type:'translate', topic:'时间管理', zh:'我们应该充分利用课余时间。', en:'We should make full use of our spare time.', keywords:['make','full use','spare time'], note:'make full use of 充分利用。'},
+  {id:'t09', type:'translate', topic:'教育', zh:'教育在个人发展中扮演着重要角色。', en:'Education plays an important role in personal development.', keywords:['education','play','important role','development'], note:'play a … role in。'},
+  {id:'t10', type:'translate', topic:'健康', zh:'越来越多的人开始关注身体健康。', en:'More and more people begin to pay attention to physical health.', keywords:['more and more','people','pay attention to','physical health'], note:'pay attention to 关注。'},
+  {id:'t11', type:'translate', topic:'社会', zh:'这项政策旨在减轻学生的压力。', en:'This policy aims to reduce students’ pressure.', keywords:['policy','aim','reduce','pressure'], note:'aim to do 旨在。'},
+  {id:'t12', type:'translate', topic:'人际', zh:'良好的沟通有助于增进相互理解。', en:'Good communication helps promote mutual understanding.', keywords:['communication','promote','mutual','understanding'], note:'mutual understanding 相互理解。'},
+  {id:'t13', type:'translate', topic:'健康', zh:'均衡的饮食和规律的锻炼有助于保持健康。', en:'A balanced diet and regular exercise help keep healthy.', keywords:['balanced','diet','regular','exercise','healthy'], note:'balanced diet 均衡饮食。'},
+  {id:'t14', type:'translate', topic:'科技', zh:'互联网改变了人们获取信息的方式。', en:'The Internet has changed the way people get information.', keywords:['internet','changed','way','people','information'], note:'the way (that) people do sth 定语从句。'},
+  {id:'t15', type:'translate', topic:'社会', zh:'城市应该大力发展公共交通。', en:'Cities should develop public transportation vigorously.', keywords:['cities','develop','public','transportation'], note:'public transportation 公共交通。'},
+  {id:'t16', type:'translate', topic:'阅读', zh:'阅读不仅能增长知识，还能开阔视野。', en:'Reading not only increases knowledge but also broadens horizons.', keywords:['reading','knowledge','broadens','horizons'], note:'not only… but also… 不仅……而且……。'},
+  {id:'t17', type:'translate', topic:'文化', zh:'传统文化是我们宝贵的财富。', en:'Traditional culture is our valuable treasure.', keywords:['traditional','culture','valuable','treasure'], note:'treasure 财富；珍宝。'},
+  {id:'t18', type:'translate', topic:'校园', zh:'学生应该学会合理安排时间。', en:'Students should learn to arrange their time properly.', keywords:['students','learn','arrange','time','properly'], note:'properly 合理地。'},
+  {id:'t19', type:'translate', topic:'科技', zh:'科技进步使生活更加舒适。', en:'Technological progress makes life more comfortable.', keywords:['technological','progress','life','comfortable'], note:'make + 宾语 + 形容词。'},
+  {id:'t20', type:'translate', topic:'环保', zh:'保护环境是每个人的责任。', en:'Protecting the environment is everyone’s responsibility.', keywords:['protect','environment','responsibility'], note:'动名词作主语，谓语用单数。'},
+  {id:'t21', type:'translate', topic:'励志', zh:'成功离不开坚持与努力。', en:'Success cannot be achieved without persistence and effort.', keywords:['success','persistence','effort'], note:'without 没有；persistence 坚持。'},
+  {id:'t22', type:'translate', topic:'人际', zh:'相互理解有助于减少误解。', en:'Mutual understanding helps reduce misunderstanding.', keywords:['mutual','understanding','reduce','misunderstanding'], note:'misunderstanding 误解。'},
+  {id:'t23', type:'translate', topic:'学习方法', zh:'定期复习能显著提高记忆效果。', en:'Regular review can significantly improve memory.', keywords:['regular','review','improve','memory'], note:'significantly 显著地。'},
+  {id:'t24', type:'translate', topic:'教育', zh:'大学生应当培养独立思考的能力。', en:'College students should develop the ability to think independently.', keywords:['college','students','develop','ability','think','independently'], note:'independently 独立地。'},
+  {id:'t25', type:'translate', topic:'旅游', zh:'这个景点每年吸引大量游客。', en:'This scenic spot attracts a large number of tourists every year.', keywords:['scenic','spot','attracts','tourists'], note:'scenic spot 景点；a large number of 大量。'}
+];
+
+/* ================= 存储与状态 ================= */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const todayStr = () => new Date().toISOString().slice(0,10);
+function addDays(dateStr, n){ const [y,m,d] = dateStr.split('-').map(Number); const dt = new Date(Date.UTC(y, m-1, d)); dt.setUTCDate(dt.getUTCDate()+n); return dt.toISOString().slice(0,10); }
+
+const S = {
+  progress: LS.get('cet4_progress', {}),
+  settings: LS.get('cet4_settings', {owner:'dada111222', repo:'xiaoweng-wrongbook', branch:'main', filePath:'wrong-book.json', token:'', dailyGoal:30}),
+  queue: LS.get('cet4_wrong_queue', []),
+  streak: LS.get('cet4_streak', {lastDay:'', count:0}),
+  session: LS.get('cet4_session', null),
+  syncMsg: LS.get('cet4_sync_msg', null)
+};
+function saveAll(){
+  LS.set('cet4_progress', S.progress); LS.set('cet4_settings', S.settings);
+  LS.set('cet4_wrong_queue', S.queue); LS.set('cet4_streak', S.streak); LS.set('cet4_sync_msg', S.syncMsg);
+  if(S.session){
+    LS.set('cet4_session', { itemIds:S.session.items.map(c=>c.id), index:S.session.index,
+      correct:S.session.correct, wrong:S.session.wrong,
+      results:S.session.results.map(r=>({cardId:r.card.id, userText:r.userText, correct:r.correct})) });
+  }
+}
+function hydrateSession(){
+  if(!S.session || !S.session.itemIds) return;
+  S.session.items = S.session.itemIds.map(id=>BANK.find(b=>b.id===id)).filter(Boolean);
+}
+const INTERVALS = [0, 1, 2, 4, 7, 15];
+
+/* ================= 判定 ================= */
+const norm = s => String(s||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5 ]/g,' ').replace(/\s+/g,' ').trim();
+function checkAnswer(card, userText){
+  if(card.type === 'choice' || card.type === 'cloze'){
+    return { correct: Number(userText) === card.answer, ref: card.options[card.answer] };
+  }
+  if(card.type === 'dictation'){
+    const u = norm(userText);
+    const ok = u === norm(card.answer) || (card.alt||[]).some(a => norm(a) === u);
+    return { correct: ok, ref: card.answer };
+  }
+  const u = norm(userText);
+  const hits = card.keywords.filter(k => u.includes(norm(k)));
+  const ratio = hits.length / card.keywords.length;
+  return { correct: ratio >= 0.8, ref: card.en, missing: card.keywords.filter(k => !u.includes(norm(k))), ratio };
+}
+
+/* ================= 会话 ================= */
+function buildSession(){
+  const today = todayStr(), due = [], fresh = [];
+  for(const card of BANK){
+    const p = S.progress[card.id];
+    if(!p) fresh.push(card);
+    else if(p.level < 5 && p.due <= today) due.push(card);
+  }
+  due.sort((a,b)=> S.progress[a.id].due < S.progress[b.id].due ? -1 : 1);
+  const items = [...due, ...fresh].slice(0, Number(S.settings.dailyGoal) || 30);
+  return { items, index:0, correct:0, wrong:0, results:[] };
+}
+function applyResult(card, correct){
+  const p = S.progress[card.id] || { level:0, due:todayStr(), wrong:0, history:[] };
+  p.history.push({ day:todayStr(), correct });
+  if(correct){ p.level = Math.min(p.level+1, 5); p.due = addDays(todayStr(), INTERVALS[p.level]); }
+  else { p.level = 0; p.wrong = (p.wrong||0)+1; p.due = addDays(todayStr(), 1); }
+  S.progress[card.id] = p;
+}
+function enqueueWrong(card, userText, check){
+  S.queue.push({
+    ts:new Date().toISOString(), cardId:card.id, type:card.type, topic:card.topic||'',
+    prompt: card.type==='translate'?card.zh:(card.type==='dictation'?card.prompt:card.stem),
+    yourAnswer:String(userText||''), reference:check.ref||card.answer||'',
+    missing:check.missing||[], note:card.note||''
+  });
+  saveAll();
+}
+
+/* ================= GitHub 同步 ================= */
+async function ghApi(path, options={}){
+  const { token, owner, repo } = S.settings;
+  if(!token || !owner || !repo) throw new Error('请先在设置里填好 GitHub 账号、仓库名和 Token');
+  const headers = { 'Authorization':`token ${token}`, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json' };
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+    method: options.method||'GET', headers, body: options.body?JSON.stringify(options.body):undefined
+  });
+  if(res.status === 404) return { status:404, data:null };
+  if(!res.ok){ const txt = await res.text(); throw new Error(`GitHub ${res.status}: ${txt.slice(0,120)}`); }
+  return { status:res.status, data:await res.json() };
+}
+async function syncWrongQueue(){
+  if(S.queue.length === 0){ S.syncMsg = {kind:'ok', text:'没有待同步的错题'}; saveAll(); return; }
+  const { filePath='wrong-book.json', branch='main' } = S.settings;
+  let existing = [], sha;
+  const got = await ghApi(filePath);
+  if(got.status === 200 && got.data){
+    sha = got.data.sha;
+    existing = JSON.parse(decodeURIComponent(escape(atob(got.data.content))));
+    if(!Array.isArray(existing)) existing = [];
+  }
+  const merged = [...existing, ...S.queue];
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(merged, null, 2))));
+  await ghApi(filePath, { method:'PUT', body:{ message:`sync ${S.queue.length} wrong items · ${todayStr()}`, content, sha, branch }});
+  S.queue = []; S.syncMsg = {kind:'ok', text:`已同步 ${merged.length} 条错题到仓库`}; saveAll();
+}
+
+/* ================= 视图 ================= */
+const app = document.getElementById('app');
+const esc = s => String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function navActive(name){ document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav===name)); }
+function greeting(){ const h = new Date().getHours(); return h<6?'夜深了':h<12?'早上好':h<18?'下午好':'晚上好'; }
+function typeLabel(t){ return {choice:'选择问答',cloze:'单词填空',dictation:'单词默写',translate:'翻译默写'}[t]||t; }
+
+function renderHome(){
+  navActive('home');
+  const today = todayStr();
+  const dueCount = Object.entries(S.progress).filter(([,p])=>p.level<5 && p.due<=today).length;
+  const freshCount = BANK.length - Object.keys(S.progress).length;
+  const mastered = Object.values(S.progress).filter(p=>p.level>=5).length;
+  const goal = Number(S.settings.dailyGoal)||30;
+
+  app.innerHTML = `
+    <div class="hero">
+      <h1>${greeting}，小翁 👋</h1>
+      <p>每天 ${goal} 题，先复习到期旧题，再学新题；答错自动进错题本，按艾宾浩斯曲线间隔重练。</p>
+      <div class="checkin">
+        <div class="stat"><b><span class="flame">🔥</span> ${S.streak.count}</b><span>连续打卡</span></div>
+        <div class="stat"><b>${dueCount}</b><span>待复习</span></div>
+        <div class="stat"><b>${freshCount}</b><span>未学新题</span></div>
+        <div class="stat"><b>${mastered}</b><span>已掌握</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 今日安排</h2>
+      <div class="row">
+        <div class="stat"><b>${Math.min(dueCount,goal)}</b><span>复习题</span></div>
+        <div class="stat"><b>${Math.max(0, Math.min(goal-dueCount, freshCount))}</b><span>新题</span></div>
+        <div class="stat"><b>${BANK.length}</b><span>题库总量</span></div>
+      </div>
+      <button class="btn gold" id="btn-start">开始今日打卡</button>
+      ${S.queue.length ? `<p class="muted">有 ${S.queue.length} 条错题待同步到 GitHub 错题仓库</p>` : ''}
+    </div>
+
+    <div class="card guide">
+      <h2>📌 四级备考要点</h2>
+      <ul>
+        <li><b>分值结构：</b>听力 35%、阅读 35%、写作 15%、翻译 15%，听力阅读是过线主力。</li>
+        <li><b>选词填空</b>分值最低，建议考场后置；先靠词性分析与搭配排除干扰。</li>
+        <li><b>仔细阅读</b>分值最高，重点练逻辑推理与同义替换。</li>
+        <li><b>翻译</b>常考传统文化、城乡发展、历史人文；避免逐字直译，保证句式正确、关键词齐全。</li>
+        <li><b>写作</b>积累衔接词与同义替换，模板化语句过多会被限档。</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip">However 转折</span><span class="chip">Therefore 因果</span>
+        <span class="chip">Furthermore 递进</span><span class="chip">In conclusion 总结</span>
+        <span class="chip">important → crucial</span><span class="chip">improve → enhance</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🔁 记忆节奏（艾宾浩斯）</h2>
+      <p class="muted">答对后按 <b>1 → 2 → 4 → 7 → 15 天</b> 间隔再次出现；答错回到第 1 天重新计时，并进入错题仓库重复巩固。</p>
+    </div>`;
+  document.getElementById('btn-start').onclick = () => {
+    S.session = buildSession();
+    if(S.session.items.length === 0){ alert('题库已全部掌握，去设置里补充新题吧'); return; }
+    location.hash = '#/study';
+  };
+}
+
+function renderStudy(){
+  navActive('');
+  hydrateSession();
+  const sess = S.session;
+  if(!sess || !sess.items || sess.items.length === 0){ location.hash = '#/home'; return; }
+  if(sess.index >= sess.items.length){ finishSession(); return; }
+  const card = sess.items[sess.index];
+  const p = S.progress[card.id];
+  const isReview = !!p;
+  const pct = Math.round(sess.index / sess.items.length * 100);
+
+  let body = '';
+  if(card.type === 'choice' || card.type === 'cloze'){
+    body = `<div class="options">${card.options.map((op,i)=>`
+      <button class="option" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(op)}</span></button>`).join('')}</div>`;
+  }else if(card.type === 'dictation'){
+    body = `
+      <p class="sub">${esc(card.pos)}　看中文拼写英文单词 <button class="speak" id="btn-speak">🔊 听发音</button></p>
+      <div class="stem">${esc(card.prompt)}</div>
+      <input class="text" id="answer" placeholder="输入英文单词" autocomplete="off">`;
+  }else{
+    body = `
+      <p class="sub">汉译英 · 按关键词命中率判定（≥80% 通过）</p>
+      <div class="stem">${esc(card.zh)}</div>
+      <textarea id="answer" placeholder="写下你的英文翻译"></textarea>`;
+  }
+
+  app.innerHTML = `
+    <div class="progress-track"><i style="width:${pct}%"></i></div>
+    <div class="meta-line">
+      <span class="muted">第 ${sess.index+1} / ${sess.items.length} 题</span>
+      ${isReview?'<span class="tag">复习</span>':'<span class="tag">新题</span>'}
+      <span class="tag type-${card.type}">${typeLabel(card.type)}</span>
+      <span class="tag">${esc(card.topic)}</span>
+    </div>
+    <div class="card">${body}
+      <div class="feedback" id="fb"></div>
+      <button class="btn" id="btn-submit">提交答案</button>
+      <button class="btn ghost" id="btn-skip">不会，看下一题（记为错题）</button>
+    </div>`;
+
+  let selected = null;
+  app.querySelectorAll('.option').forEach(btn => btn.onclick = () => {
+    app.querySelectorAll('.option').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel'); selected = Number(btn.dataset.i);
+  });
+  const speakBtn = document.getElementById('btn-speak');
+  if(speakBtn) speakBtn.onclick = () => speak(card.answer || card.en);
+  const ansEl = document.getElementById('answer');
+  if(ansEl) ansEl.addEventListener('keydown', e => { if(e.key==='Enter' && (card.type==='dictation' || e.shiftKey)) submit(false); });
+
+  const submit = (markWrongOnly=false) => {
+    let userText;
+    if(card.type==='choice'||card.type==='cloze'){
+      if(selected === null && !markWrongOnly){ alert('请先选择一个选项'); return; }
+      userText = selected === null ? '' : card.options[selected];
+    }else{
+      userText = ansEl ? ansEl.value : '';
+      if(!userText.trim() && !markWrongOnly){ alert('先写点答案再提交'); return; }
+    }
+    const check = markWrongOnly ? {correct:false, ref:card.type==='dictation'?card.answer:card.en} : checkAnswer(card, userText);
+    resolveCard(card, userText, check);
+  };
+  document.getElementById('btn-submit').onclick = () => submit(false);
+  document.getElementById('btn-skip').onclick = () => submit(true);
+}
+
+function resolveCard(card, userText, check){
+  const sess = S.session;
+  applyResult(card, check.correct);
+  if(check.correct){ sess.correct++; } else { sess.wrong++; enqueueWrong(card, userText, check); }
+  sess.results.push({ card, userText, check, correct:check.correct });
+
+  const fb = document.getElementById('fb');
+  fb.className = 'feedback show ' + (check.correct?'ok':'bad');
+  let refHtml = `<div class="ref"><b>参考答案：</b>${esc(check.ref)}</div>`;
+  if(card.type==='translate' && check.missing && check.missing.length){
+    refHtml += `<div class="ref">漏写关键词：${check.missing.map(esc).join('、')}</div>`;
+  }
+  if(card.note) refHtml += `<div class="ref">解析：${esc(card.note)}</div>`;
+  fb.innerHTML = `<b>${check.correct?'✅ 回答正确':'❌ 已记入错题本'}</b>${refHtml}`;
+
+  document.getElementById('btn-submit').disabled = true;
+  document.getElementById('btn-skip').disabled = true;
+  const next = document.createElement('button');
+  next.className = 'btn gold';
+  next.textContent = sess.index+1 >= sess.items.length ? '查看今日结果' : '下一题';
+  next.onclick = () => { sess.index++; saveAll(); location.hash = '#/study'; };
+  document.querySelector('.card').appendChild(next);
+  saveAll();
+}
+
+function speak(text){
+  try{ const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+}
+
+function finishSession(){
+  const sess = S.session;
+  S.session = null; LS.set('cet4_session', null);
+  const today = todayStr(), yest = addDays(today, -1);
+  if(S.streak.lastDay !== today){ S.streak.count = (S.streak.lastDay===yest)?S.streak.count+1:1; S.streak.lastDay = today; }
+  saveAll();
+
+  const total = sess.items.length;
+  const acc = total ? Math.round(sess.correct/total*100) : 0;
+  navActive('home');
+  app.innerHTML = `
+    <div class="card">
+      <h2>🎉 今日打卡完成</h2>
+      <div class="ring-wrap">
+        <div class="ring" style="--p:${acc}"><div class="inner"><b>${acc}%</b><span>正确率</span></div></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div class="stat"><b>${total}</b><span>总题数</span></div>
+        <div class="stat"><b>${sess.correct}</b><span>答对</span></div>
+        <div class="stat"><b>${sess.wrong}</b><span>答错</span></div>
+        <div class="stat"><b>🔥 ${S.streak.count}</b><span>连续打卡</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px">错题已进入复习队列，并${S.queue.length?`有 ${S.queue.length} 条待同步到 GitHub 错题仓库`:'准备同步'}。</p>
+      <button class="btn" id="btn-sync">立即同步错题到仓库</button>
+      <p class="sync-status" id="sync-msg"></p>
+      <button class="btn ghost" id="btn-back">返回首页</button>
+    </div>
+    <div class="card">
+      <h2>📝 今日错题回顾</h2>
+      ${sess.results.filter(r=>!r.correct).map(r=>`
+        <div class="wrong-item">
+          <div class="meta">${typeLabel(r.card.type)} · ${esc(r.card.topic||'')}</div>
+          <div>${esc(r.card.type==='translate'?r.card.zh:r.card.type==='dictation'?r.card.prompt:r.card.stem)}</div>
+          <div class="muted">你的答案：${esc(r.userText)||'（空）'}</div>
+          <div class="muted">参考：${esc(r.check.ref)}</div>
+        </div>`).join('') || '<div class="empty">今天没有错题，继续保持！</div>'}
+    </div>`;
+  document.getElementById('btn-back').onclick = () => location.hash = '#/home';
+  document.getElementById('btn-sync').onclick = async () => {
+    const msg = document.getElementById('sync-msg');
+    msg.className = 'sync-status bad'; msg.textContent = '同步中…';
+    try{ await syncWrongQueue(); msg.className='sync-status ok'; msg.textContent=S.syncMsg.text; }
+    catch(e){ msg.className='sync-status bad'; msg.textContent=e.message; }
+  };
+}
+
+function renderWrong(){
+  navActive('wrong');
+  const local = Object.entries(S.progress).filter(([,p])=>p.wrong>0)
+    .map(([id,p])=>({card:BANK.find(b=>b.id===id), p})).filter(x=>x.card);
+  app.innerHTML = `
+    <div class="card">
+      <h2>📕 错题本</h2>
+      <p class="muted">本地留存的错题记录；答错时按设置同步到独立 GitHub 仓库的 JSON。待同步 ${S.queue.length} 条。</p>
+      <button class="btn" id="btn-sync">立即同步到 GitHub 仓库</button>
+      <p class="sync-status ${S.syncMsg?.kind||''}" id="sync-msg">${esc(S.syncMsg?.text||'')}</p>
+    </div>
+    <div class="card">
+      ${local.length ? local.map(({card,p})=>`
+        <div class="wrong-item">
+          <div class="meta"><span class="level-dot"></span>${typeLabel(card.type)} · 错 ${p.wrong} 次 · 下次复习 ${p.due}</div>
+          <div>${esc(card.type==='translate'?card.zh:card.type==='dictation'?card.prompt:card.stem)}</div>
+          <div class="muted">参考：${esc(card.type==='dictation'?card.answer:card.type==='translate'?card.en:card.options[card.answer])}</div>
+        </div>`).join('') : '<div class="empty">还没有本地错题记录</div>'}
+    </div>`;
+  document.getElementById('btn-sync').onclick = async () => {
+    const msg = document.getElementById('sync-msg');
+    msg.className='sync-status bad'; msg.textContent='同步中…';
+    try{ await syncWrongQueue(); msg.className='sync-status ok'; msg.textContent=S.syncMsg.text; }
+    catch(e){ msg.className='sync-status bad'; msg.textContent=e.message; }
+  };
+}
+
+function renderSettings(){
+  navActive('settings');
+  const st = S.settings;
+  app.innerHTML = `
+    <div class="card">
+      <h2>⚙️ 每日学习量</h2>
+      <label class="field">每日题数（复习 + 新题合计）</label>
+      <input class="text" id="dailyGoal" type="number" min="5" max="100" value="${esc(st.dailyGoal)}">
+    </div>
+    <div class="card">
+      <h2>🔗 GitHub 错题仓库配置</h2>
+      <p class="muted">答错题目自动写入指定仓库，建议为该仓库单独建一个仅含 Contents 读写权限的 Fine-grained Token。</p>
+      <label class="field">仓库所有者（用户名）</label>
+      <input class="text" id="owner" value="${esc(st.owner)}" placeholder="dada111222">
+      <label class="field">错题仓库名</label>
+      <input class="text" id="repo" value="${esc(st.repo)}" placeholder="xiaoweng-wrongbook">
+      <label class="field">分支</label>
+      <input class="text" id="branch" value="${esc(st.branch)}" placeholder="main">
+      <label class="field">错题文件路径</label>
+      <input class="text" id="filePath" value="${esc(st.filePath)}" placeholder="wrong-book.json">
+      <label class="field">Personal Access Token（仅保存在本浏览器）</label>
+      <input class="text" id="token" type="password" value="${esc(st.token)}" placeholder="ghp_...">
+      <button class="btn" id="btn-save">保存配置</button>
+      <button class="btn ghost" id="btn-test">测试连接并同步一次</button>
+      <p class="sync-status ${S.syncMsg?.kind||''}" id="sync-msg">${esc(S.syncMsg?.text||'')}</p>
+      <div class="note-box">Token 获取：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仅勾选该错题仓库的 Contents 读写权限。Token 只存在当前浏览器 localStorage，不进入页面代码。</div>
+    </div>
+    <div class="card">
+      <h2>🧹 数据管理</h2>
+      <button class="btn ghost" id="btn-clear-progress">清空学习进度（保留配置）</button>
+      <button class="btn ghost" id="btn-clear-all">清空全部本地数据</button>
+    </div>`;
+
+  const bind = (id,key) => document.getElementById(id).oninput = e => st[key]=e.target.value;
+  bind('owner','owner'); bind('repo','repo'); bind('branch','branch'); bind('filePath','filePath'); bind('token','token');
+  document.getElementById('dailyGoal').oninput = e => st.dailyGoal = Number(e.target.value);
+  document.getElementById('btn-save').onclick = () => { saveAll(); alert('配置已保存'); };
+  document.getElementById('btn-test').onclick = async () => {
+    saveAll(); const msg = document.getElementById('sync-msg');
+    msg.className='sync-status bad'; msg.textContent='连接中…';
+    try{ await syncWrongQueue(); msg.className='sync-status ok'; msg.textContent=S.syncMsg.text; }
+    catch(e){ msg.className='sync-status bad'; msg.textContent=e.message; }
+  };
+  document.getElementById('btn-clear-progress').onclick = () => {
+    if(confirm('确定清空所有学习进度与复习安排？')){ S.progress={}; saveAll(); renderSettings(); }
+  };
+  document.getElementById('btn-clear-all').onclick = () => {
+    if(confirm('确定清空进度、错题队列与本地配置？此操作不可恢复。')){
+      localStorage.removeItem('cet4_progress'); localStorage.removeItem('cet4_wrong_queue');
+      localStorage.removeItem('cet4_streak'); localStorage.removeItem('cet4_sync_msg'); location.reload();
+    }
+  };
+}
+
+function route(){
+  const h = location.hash || '#/home';
+  if(h.startsWith('#/study')) renderStudy();
+  else if(h.startsWith('#/wrong')) renderWrong();
+  else if(h.startsWith('#/settings')) renderSettings();
+  else renderHome();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
