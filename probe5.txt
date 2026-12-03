@@ -1,3 +1,0 @@
-line "one" 中文
-line two backslash: C:\test
-third line raw
