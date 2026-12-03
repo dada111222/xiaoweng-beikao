@@ -1,5 +1,0 @@
-line1
-"quoted"
-back\slash
-`tpl` ${x}
-中文测试
